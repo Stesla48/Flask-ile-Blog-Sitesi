@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="jumbotron text-center">
+<h3>Yazılım Bilimi Bloğuna Hoşgeldiniz</h3>
+<p>Bu blogta geliştiriciler olarak blog yazılarınız paylaşabilir insanlara yardımcı olabilirsiniz.</p>
+</div>
+<ul>
+{% for article in articles %}
+
+{% endfor %}
+</ul>
+{% endblock body %}

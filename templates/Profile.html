@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h3>Profil</h3>
+<small>Hoşgeldin, {{session["username"]}}</small>
+<hr>
+
+<div class="card" style="width: 18rem;">
+<img class="card-img-top" src="{{ url_for('static', filename='profile_images/' + profile_image) }}" alt="Profil Fotoğrafı">
+
+
+  <div class="card-body">
+    <h4 class="card-title">{{session["username"]}}</h4>
+    <h6>Hakkımda</h6>
+    {% if about %}
+    {{about}}
+    
+    {% else %}
+    Henüz Bilgi eklenmemiş
+    {% endif %}
+    <br>
+    <br>
+   <a href="{{ url_for('edit_profile', username=session['username']) }}" class="btn btn-primary">Düzenle</a>
+  </div>
+</div>
+
+<hr>
+
+{% endblock body %}
